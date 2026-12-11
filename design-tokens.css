@@ -1,0 +1,28 @@
+/* 衡研 design tokens — 网页/PDF 共用 */
+:root {
+  --ink: #17102B;
+  --ink-80: #3B3350;
+  --ink-60: #5B5470;
+  --muted: #7C7689;
+  --line: #DDD3C4;
+  --line-soft: #E8E0D2;
+  --paper: #FBF7EF;
+  --paper-2: #F2E9DA;
+  --paper-3: #EAE0CE;
+  --white: #FFFFFF;
+  --orange: #E4572E;
+  --amber: #F2A03D;
+  --green: #1C7C63;
+  --red: #C43B2A;
+  --blue: #2F4E7A;
+
+  --font-sans: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+  --font-serif: "Noto Serif SC", "Songti SC", "SimSun", Georgia, serif;
+  --font-num: Georgia, "Times New Roman", serif;
+  --font-mono: "Cascadia Mono", Consolas, "SFMono-Regular", monospace;
+
+  --r-sm: 2px;
+  --r-md: 4px;
+  --shadow-1: 0 1px 2px rgba(23, 16, 43, 0.06), 0 8px 24px rgba(23, 16, 43, 0.05);
+  --shadow-2: 0 2px 4px rgba(23, 16, 43, 0.08), 0 18px 48px rgba(23, 16, 43, 0.10);
+}
