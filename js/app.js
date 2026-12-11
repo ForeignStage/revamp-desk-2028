@@ -143,7 +143,9 @@
     $("#scope-count").textContent = "已选 " + S.scope.length + " / " + CASE.evidence.length;
     $("#tpl-builtin").classList.toggle("active", S.template.mode === "builtin");
     $("#tpl-upload").classList.toggle("active", S.template.mode === "upload");
-    $("#tpl-file-name").textContent = S.template.mode === "upload" ? S.template.name + "（已载入，导出时替换占位符）" : "上传含 {{占位符}} 的四页 PPTX（可选）";
+    $("#tpl-file-name").textContent = S.template.mode === "upload"
+      ? S.template.name + "（已载入 · 命中 " + (S.template.tokens == null ? "?" : S.template.tokens) + " 个占位符）"
+      : "上传含 {{占位符}} 的四页 PPTX（可选）";
   }
 
   function bindCommission() {
@@ -210,8 +212,7 @@
         try {
           var bytes = new Uint8Array(reader.result);
           var n = window.HYTemplateFill ? window.HYTemplateFill.countTokens(bytes, buildTokens()) : -1;
-          S.template = { mode: "upload", name: f.name, bytes: Array.from(bytes) };
-          $("#tpl-file-name").textContent = f.name + "（已载入 · 命中 " + (n < 0 ? "?" : n) + " 个占位符）";
+          S.template = { mode: "upload", name: f.name, bytes: Array.from(bytes), tokens: n };
           logChange("载入客户模板 " + f.name + "（命中占位符 " + n + "）");
           save(); renderCommission();
           toast("已载入客户模板，导出时将替换 " + (n < 0 ? 0 : n) + " 个占位符");
